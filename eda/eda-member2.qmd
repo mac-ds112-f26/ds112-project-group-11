@@ -6,7 +6,7 @@ Your exploratory data analysis of the team datasets go here.
 
 ```{r}
 library(readxl)
-education <- read_excel("~/education.xlsx")
+education <- read_excel("../data/raw/education.xlsx")
 head(education)
 ```
 
