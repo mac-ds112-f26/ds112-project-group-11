@@ -1,5 +1,47 @@
 ---
-title: "Member 3 First Name & Last Name Initial"
+title: "Faithangel M"
 ---
 
 Your exploratory data analysis of the team datasets go here.
+
+```{r}
+library(tidyverse)
+
+labor <-read.csv('/Users/faithangel/Desktop/COMP112/ds112-project-group-11/labor-force-by-level-of-education/Labor force by level of education (%).csv')
+
+countries <- labor |> 
+  filter(Country.Name %in% c("United States", "Canada", "United Kingdom", "Germany", "France", "Japan", "Thailand", "Puerto Rico", "Uruguay", "Mexico", "South Africa", "Nepal"))
+
+countries <- countries |> 
+  mutate(Indicator.Short = case_when(
+    Indicator.Code %in% c("SL.TLF.BASC.FE.ZS")  ~ "Female Basc Ed.",
+    Indicator.Code %in% c("SL.TLF.BASC.MA.ZS")  ~ "Male Basc. Ed.",
+    Indicator.Code %in% c("SL.TLF.BASC.ZS")  ~ "Overall Basc Ed.",
+    Indicator.Code %in% c("SL.TLF.INTM.FE.ZS")  ~ "Female Intmd. Ed.",
+    Indicator.Code %in% c("SL.TLF.INTM.MA.ZS")  ~ "Male Intmd. Ed.",
+    Indicator.Code %in% c("SL.TLF.INTM.ZS")  ~ "Overall Intmd. Ed.",
+    Indicator.Code %in% c("SL.TLF.ADVN.FE.ZS")  ~ "Female Advn. Ed.",
+    Indicator.Code %in% c("SL.TLF.ADVN.MA.ZS")  ~ "Male Advn. Ed.",
+    Indicator.Code %in% c("SL.TLF.ADVN.ZS")  ~ "Overall Advn. Ed.",
+    ))
+
+```
+
+```{r}
+
+countries |> 
+  filter(Year %in% 2010:2020) |> 
+  group_by(Year) |> 
+  ggplot(aes(x = Country.Code, y = Value, fill = Indicator.Short)) +
+  geom_col() +
+  labs (
+  title = "Education Level In the Labor Field In Relation to Countries",
+  subtitle = "The concentration of education levels in the labor force based on education",
+  fill = "Education Level and Sex",
+  x = "Countries",
+  y = "Value",)
+
+```
+
+
+
