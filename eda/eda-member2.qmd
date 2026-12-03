@@ -17,6 +17,7 @@ education <- education |>
   separate (`Disaggregation`, c("level", "sex"), sep=",") |> 
   select(-c(`Indicator Name`, `Indicator Code`))
 
+head(education)
 ```
 
 
