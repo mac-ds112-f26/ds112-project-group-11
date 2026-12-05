@@ -1,5 +1,45 @@
 ---
-title: "Member 1 First Name & Last Name Initial"
+title: "Gezelle Gonzalez"
 ---
 
 Your exploratory data analysis of the team datasets go here.
+
+```{r}
+#packages + data
+library(ggplot2)
+library(tidyverse)
+library(readxl)
+Unemployment_Data_1_ <- read_excel("../data/Unemployment Data.xls")
+
+```
+
+
+
+```{r}
+#names + organize
+
+unemp <- read_excel(path, skip = which(read_excel(path, col_names = FALSE)[[1]] == "Country Name")[1] - 1)
+names(unemp)
+head(unemp)
+
+```
+
+```{r plot}
+#values through years 
+
+unemp |>
+  filter(`Country Name` %in% c("United States", "Canada", "United Kingdom",
+                               "Germany", "France", "Japan", "Thailand",
+                               "Puerto Rico", "Uruguay", "Mexico",
+                               "Argentina", "South Africa", "Nepal")) |>
+  select(country = `Country Name`, `2000.0`:`2024.0`) |>
+  pivot_longer(-country, names_to = "yr", values_to = "rate") |>
+  mutate(yr = as.numeric(yr), rate = as.numeric(rate)) |>
+  ggplot(aes(x = yr, y = rate, color = country)) +
+  geom_line(linewidth = 1.2) +
+  labs(title = "Unemployment Rate, 2000-2025",
+       x = NULL, y = "Unemployment rate (%)", color = "Country") +
+  theme_minimal()
+
+```
+
