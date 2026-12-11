@@ -29,7 +29,7 @@ countries <- countries |>
 
 ```{r}
 
-countries <- countries |> 
+countries1 <- countries |> 
   filter(Year %in% 2010:2020) |> 
   group_by(Year) |> 
   filter(!Indicator.Short %in% c(
@@ -37,7 +37,7 @@ countries <- countries |>
     "Overall Basc Ed.",
     "Overall Intmd. Ed."))
   
-countries |> 
+countries1 |> 
   ggplot(aes(x = Country.Code, y = Value, fill = Indicator.Short)) +
   geom_col() +
   labs (
@@ -51,14 +51,36 @@ countries |>
 
 
 ```{r}
-countries |> 
-  ggplot(aes(x = Country.Code,y = Value, fill = Value)) +
+countries_2 <- countries |> 
+    filter(Year %in% 2010:2020) |> 
+  filter(Indicator.Short %in% c(
+    "Overall Advn. Ed.",
+    "Overall Basc Ed.",
+    "Overall Intmd. Ed.")) |> 
+  group_by(Indicator.Short, Country.Code) |> 
+  summarize(mean = mean(Value)) |> 
+  mutate(Indicator.Short = str_replace(Indicator.Short, "Overall", "")) 
+
+countries_2 |>
+  ggplot(aes(x = Country.Code, y = mean, fill = Indicator.Short)) +
+  geom_col(position = "dodge") +
+  labs (
+  title = "Education Level In the Labor Field In Relation to Countries",
+  subtitle = "The concentration of education levels in the labor force based on education",
+  fill = "Education Level",
+  x = "Countries",
+  y = "Value",)
+```
+
+```{r}
+countries_2 |>
+  ggplot(aes(x = Country.Code, y = mean)) +
   geom_col() +
   facet_wrap(~ Indicator.Short) +
   labs (
   title = "Education Level In the Labor Field In Relation to Countries",
   subtitle = "The concentration of education levels in the labor force based on education",
-  fill = "Education Level and Sex",
+  fill = "Education Level",
   x = "Countries",
   y = "Value",)
 ```
