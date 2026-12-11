@@ -7,7 +7,7 @@ Your exploratory data analysis of the team datasets go here.
 ```{r}
 library(tidyverse)
 
-labor <-read.csv('/Users/faithangel/Desktop/COMP112/ds112-project-group-11/labor-force-by-level-of-education/Labor force by level of education (%).csv')
+labor <-read.csv('../data/raw/Labor force by level of education (%).csv')
 
 countries <- labor |> 
   filter(Country.Name %in% c("United States", "Canada", "United Kingdom", "Germany", "France", "Japan", "Thailand", "Puerto Rico", "Uruguay", "Mexico", "South Africa", "Nepal"))
@@ -29,9 +29,15 @@ countries <- countries |>
 
 ```{r}
 
-countries |> 
+countries <- countries |> 
   filter(Year %in% 2010:2020) |> 
   group_by(Year) |> 
+  filter(!Indicator.Short %in% c(
+    "Overall Advn. Ed.",
+    "Overall Basc Ed.",
+    "Overall Intmd. Ed."))
+  
+countries |> 
   ggplot(aes(x = Country.Code, y = Value, fill = Indicator.Short)) +
   geom_col() +
   labs (
@@ -44,4 +50,16 @@ countries |>
 ```
 
 
+```{r}
+countries |> 
+  ggplot(aes(x = Country.Code,y = Value, fill = Value)) +
+  geom_col() +
+  facet_wrap(~ Indicator.Short) +
+  labs (
+  title = "Education Level In the Labor Field In Relation to Countries",
+  subtitle = "The concentration of education levels in the labor force based on education",
+  fill = "Education Level and Sex",
+  x = "Countries",
+  y = "Value",)
+```
 
