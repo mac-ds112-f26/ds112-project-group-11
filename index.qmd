@@ -124,9 +124,10 @@ server <- function(input, output) {
 ```{r}
 
 ui <- dashboardPage(
-  dashboardHeader( title = "Unemployement and Education"),
+  dashboardHeader(title = "Unemployement and Education"),
   dashboardSidebar(
     sidebarMenu(
+      menuItem("Introduction", tabName = "intro"),
       menuItem("Graphs", tabName = "graphs")
     )
   ),
@@ -135,17 +136,10 @@ ui <- dashboardPage(
     #First tab content
     tabItem(tabName="graphs",
             fluidRow(
-              box(plotlyOutput("graph_education"))
-            ))),
-    #Second tab content
-    tabItem(tabName = "graphs",
-            fluidRow(
-              box(plotlyOutput("graph_labor"))
-            )),
-    #Third tab item
-    tabItem(tabName = "graphs",
-            fluidRow(
-              box(plotlyOutput("graph_unemployment"))))))
+              box(plotlyOutput("graph_education")),
+              box(plotlyOutput("graph_labor")),
+              box(plotlyOutput("graph_unemployment"))
+              )))))
 
 shinyApp(ui, server)
     
