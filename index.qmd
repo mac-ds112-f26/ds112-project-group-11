@@ -44,11 +44,79 @@ graph_education <- ggplotly(graph_1)
 
 ```
 
+```{r}
+#General Code - Labor Graph
+labor <-read.csv('../ds112-project-group-11/data/raw/Labor force by level of education (%).csv')
+
+countries <- labor |> 
+  filter(Country.Name %in% c("United States", "Canada", "United Kingdom", "Germany", "France", "Japan", "Thailand", "Puerto Rico", "Uruguay", "Mexico", "South Africa", "Nepal"))
+
+countries <- countries |> 
+  mutate(Indicator.Short = case_when(
+    Indicator.Code %in% c("SL.TLF.BASC.FE.ZS")  ~ "Female Basc Ed.",
+    Indicator.Code %in% c("SL.TLF.BASC.MA.ZS")  ~ "Male Basc. Ed.",
+    Indicator.Code %in% c("SL.TLF.BASC.ZS")  ~ "Overall Basc Ed.",
+    Indicator.Code %in% c("SL.TLF.INTM.FE.ZS")  ~ "Female Intmd. Ed.",
+    Indicator.Code %in% c("SL.TLF.INTM.MA.ZS")  ~ "Male Intmd. Ed.",
+    Indicator.Code %in% c("SL.TLF.INTM.ZS")  ~ "Overall Intmd. Ed.",
+    Indicator.Code %in% c("SL.TLF.ADVN.FE.ZS")  ~ "Female Advn. Ed.",
+    Indicator.Code %in% c("SL.TLF.ADVN.MA.ZS")  ~ "Male Advn. Ed.",
+    Indicator.Code %in% c("SL.TLF.ADVN.ZS")  ~ "Overall Advn. Ed.",
+    ))
+
+countries1 <- countries |> 
+    filter(Year %in% 2010:2020) |> 
+  filter(Indicator.Short %in% c(
+    "Overall Advn. Ed.",
+    "Overall Basc Ed.",
+    "Overall Intmd. Ed.")) |> 
+  group_by(Indicator.Short, Country.Code) |> 
+  summarize(mean = mean(Value)) |> 
+  mutate(Indicator.Short = str_replace(Indicator.Short, "Overall", ""))
+  
+graph_2 <- countries1 |>
+  ggplot(aes(x = Country.Code, y = mean, fill = Indicator.Short)) +
+  geom_col(position = "dodge") +
+  labs (
+  title = "Education Level In the Labor Field In Relation to Countries",
+  subtitle = "The concentration of education levels in the labor force based on education",
+  fill = "Education Level",
+  x = "Countries",
+  y = "Value",)
+
+graph_labor <- ggplotly(graph_2)
+```
+
+```{r plot}
+#General Code - Unemployment data 
+unemp <- read_excel("../ds112-project-group-11/data/raw/Unemployment Data (2).xlsx")
+
+graph_3 <- unemp |>
+  filter(`Country Name` %in% c("United States", "Canada", "United Kingdom",
+                               "Germany", "France", "Japan", "Thailand",
+                               "Puerto Rico", "Uruguay", "Mexico",
+                               "Argentina", "South Africa", "Nepal")) |>
+  select(country = `Country Name`, `2000.0`:`2024.0`) |>
+  pivot_longer(-country, names_to = "yr", values_to = "rate") |>
+  mutate(yr = as.numeric(yr), rate = as.numeric(rate)) |>
+  ggplot(aes(x = yr, y = rate, color = country)) +
+  geom_line(linewidth = 1.2) +
+  labs(title = "Unemployment Rate, 2000-2025",
+       x = NULL, y = "Unemployment rate (%)", color = "Country") +
+  theme_minimal()
+
+graph_unemployment <- ggplotly(graph_3)
+```
+
+
+
 
 ```{r}
 # Moving graphs into the plotly server
 server <- function(input, output) {
-  output$graph_education <- renderPlotly({ graph_education })}
+  output$graph_education <- renderPlotly({graph_education})
+  output$graph_labor <- renderPlotly({graph_labor})
+  output$graph_unemployment <- renderPlotly({graph_unemployment})}
 ```
 
 
@@ -59,20 +127,25 @@ ui <- dashboardPage(
   dashboardHeader( title = "Unemployement and Education"),
   dashboardSidebar(
     sidebarMenu(
-      menuItem("Education", tabName = "Graphs")
+      menuItem("Graphs", tabName = "graphs")
     )
   ),
   dashboardBody(
     tabItems(
     #First tab content
-    tabItem(tabName="Graphs",
+    tabItem(tabName="graphs",
             fluidRow(
-              box(plotlyOutput("graph_education", width = ))
-            )))))
-
-
-server <- function(input, output) {
-  output$graph_education <- renderPlotly({ graph_education })}
+              box(plotlyOutput("graph_education"))
+            ))),
+    #Second tab content
+    tabItem(tabName = "graphs",
+            fluidRow(
+              box(plotlyOutput("graph_labor"))
+            )),
+    #Third tab item
+    tabItem(tabName = "graphs",
+            fluidRow(
+              box(plotlyOutput("graph_unemployment"))))))
 
 shinyApp(ui, server)
     
