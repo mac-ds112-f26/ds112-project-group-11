@@ -71,7 +71,7 @@ new_data <- education |>
 new_data |> 
   ggplot(aes(x=Year, y=mean_value, color = level)) +
   geom_line(linewidth = 1.2) +
-  labs(title = "Average World Education Attainment between 2000 - 2024", x="Year", y= "Percentage over the Population 25+", color = "Level of Attainment \n(at least completed)") +
+  labs(title = "Average World Education Attainment between 2000 - 2024", x="Year", y= "Percentage of the Population over 25 years old", color = "Level of Attainment \n(at least completed)") +
   scale_x_continuous(breaks = seq(2000,2024, by = 4)) +
    theme(panel.background = element_blank())
 ```
