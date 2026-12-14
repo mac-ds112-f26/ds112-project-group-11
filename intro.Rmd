@@ -1,0 +1,48 @@
+---
+title: "Introduction.index"
+output: html_document
+date: "2026-12-13"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# The Relationship between Unemployment and Education Level
+
+# Motivation
+
+As we pursue higher education, it is uncertain what the job market will look like for us after graduation.
+This personal experience inspire our group to look for possible relationships between unemployment and education level in a global level.
+
+The purpose of our project is identify patterns of unemployment rates matter to see in different regions of the world.
+
+With this project, we also aim to being able to see opportunities that have opened up where valuable, especially where countries have struggled economically.
+
+# Data
+
+Our group worked with three different data sets to look for different perspective to our questions.
+The data sets come from the World Bank Official Websites.
+This entity has collected data from other international organizations to compile these data sets.
+
+Feel free to reach them out if you will want to deep in this topic.
+
+- **Educational attainment by level of education**: Data API, UN Educational, Scientific and Cultural Organization Unemployment percentage: World Bank Group
+
+- **Labour Force Statistics database ( LFS**): International Labour Organization Labor force by education.
+
+- **Education and Mismatch Indicators database (EMI)**, International Labour Organization
+
+# Research Question
+
+Do countries with less access to education have lower or higher employment rates? Is there a reason why?
+
+# Background
+
+As we look for different level of education, it is relevant how we will refer to them across our conclusions and graphs.
+
+- Basic Education - Lower Levels of Education: Primary School and Middle School
+
+- Intermediate Education - Middle Levels of Education: High school and Some College
+
+- Advanced Education - Higher Levels of Education: Completed College, Masters, Doctorate

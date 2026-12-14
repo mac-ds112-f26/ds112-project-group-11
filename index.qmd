@@ -9,6 +9,7 @@ library(tidyverse)
 library(plotly)
 library(shiny)
 library(shinydashboard)
+library(markdown)
 ```
 
 ```{r}
@@ -128,7 +129,8 @@ ui <- dashboardPage(
   dashboardSidebar(
     sidebarMenu(
       menuItem("Introduction", tabName = "intro"),
-      menuItem("Graphs", tabName = "graphs")
+      menuItem("Graphs", tabName = "graphs"),
+      menuItem("Conclusion", tabName = "conclusion")
     )
   ),
   dashboardBody(
@@ -139,7 +141,16 @@ ui <- dashboardPage(
               box(plotlyOutput("graph_education")),
               box(plotlyOutput("graph_labor")),
               box(plotlyOutput("graph_unemployment"))
-              )))))
+              )),
+    #Second tab content
+    tabItem(tabName = "intro",
+            fluidPage(
+              includeMarkdown("intro.Rmd")
+            )),
+    tabItem(tabPage = "conclusion",
+            fluidRow(
+              includeMarkdown("conclusion.Rmd")
+            )))))
 
 shinyApp(ui, server)
     

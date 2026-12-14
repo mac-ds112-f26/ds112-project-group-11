@@ -1,0 +1,23 @@
+---
+title: "Conclusion"
+output: html_document
+
+---
+
+# Conclusions
+
+- Individual EDAs show that unemployment rates of different countries have a similar range, even if these countries are from completely different continents, and have differing educational opportunities.
+
+- Majority of people across the world 25+ have completed at least primary school, and a little less than this have completed lower secondary school.
+
+- Majority of people have not completed a master's degree or doctoral degree. There is a jump in the population that completed upper-secondary and post-secondary.
+
+- Female Basic Education is smallest in the researched countries labor fields, Male Advanced Education is highest in the researched countries labor fields.
+
+# Limitations
+
+- Challenges to work with long data sets:
+
+  - Bias in general assumptions.
+
+  - Missing data for some countries and years
