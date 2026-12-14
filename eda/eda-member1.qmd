@@ -9,7 +9,6 @@ Your exploratory data analysis of the team datasets go here.
 library(ggplot2)
 library(tidyverse)
 library(readxl)
-Unemployment_Data_1_ <- read_excel("../data/Unemployment Data.xls")
 
 ```
 
@@ -18,9 +17,7 @@ Unemployment_Data_1_ <- read_excel("../data/Unemployment Data.xls")
 ```{r}
 #names + organize
 
-unemp <- read_excel(path, skip = which(read_excel(path, col_names = FALSE)[[1]] == "Country Name")[1] - 1)
-names(unemp)
-head(unemp)
+unemp <- read_xlsx("../data/raw/Unemployment Data (2).xlsx")
 
 ```
 
