@@ -139,15 +139,22 @@ ui <- dashboardPage(
     tabItem(tabName="graphs",
             fluidRow(
               box(plotlyOutput("graph_education")),
+              infoBox(title = "Hola"),
+              ),
+            fluidRow(
+              box(plotlyOutput("graph_unemployment")),
+              infoBox(title = "Hola")
+              ),
+            fluidRow(
               box(plotlyOutput("graph_labor")),
-              box(plotlyOutput("graph_unemployment"))
-              )),
+              infoBox(title = "Hola"))),
     #Second tab content
     tabItem(tabName = "intro",
-            fluidPage(
+            fluidRow(
               includeMarkdown("intro.Rmd")
             )),
-    tabItem(tabPage = "conclusion",
+    #Third tab content
+    tabItem(tab = "conclusion",
             fluidRow(
               includeMarkdown("conclusion.Rmd")
             )))))
