@@ -18,8 +18,6 @@ library(readxl)
 #names + organize
 
 #unemp <- read_excel(path, skip = which(read_excel(path, col_names = FALSE)[[1]] == "Country Name")[1] - 1)
-names(unemp)
-head(unemp)
 
 unemp <- read_xlsx("../data/raw/Unemployment Data (2).xlsx")
 

@@ -9,15 +9,16 @@ date: "2026-12-13"
 # Motivation
 
 As we pursue higher education, it is uncertain what the job market will look like for us after graduation.
-This personal experience inspire our group to look for possible relationships between unemployment and education level in a global level.
+This personal experience inspired our group to look for possible relationships between unemployment and education level in a global perspective.
 
 The purpose of our project is identify patterns of unemployment rates matter to see in different regions of the world.
 
-With this project, we also aim to being able to see opportunities that have opened up where valuable, especially where countries have struggled economically.
+With this project, we want to be able to identify opportunities that have opened up where valuable, especially where countries have struggled economically.
 
 # Data
 
-Our group worked with three different data sets to look for different perspective to our questions.
+Our group worked with three different data sets to look for different perspective to our research
+question.
 The data sets come from the World Bank Official Websites.
 This entity has collected data from other international organizations to compile these data sets.
 
