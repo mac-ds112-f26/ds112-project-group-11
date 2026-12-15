@@ -103,7 +103,7 @@ ggplotly(graph_1)
 ```{r}
 #names + organize
 
-unemp <- read_xlsx("../data/raw/Unemployment Data (2).xlsx")
+unemp <- read_xlsx("../ds112-project-group-11/data/raw/Unemployment Data (2).xlsx")
 
 ```
 
@@ -142,7 +142,7 @@ unemp |>
 ```{r}
 library(tidyverse)
 
-labor <-read.csv('../data/raw/Labor force by level of education (%).csv')
+labor <-read.csv('../ds112-project-group-11/data/raw/Labor force by level of education (%).csv')
 
 countries <- labor |> 
   filter(Country.Name %in% c("United States", "Canada", "United Kingdom", "Germany", "France", "Japan", "Thailand", "Puerto Rico", "Uruguay", "Mexico", "South Africa", "Nepal"))
