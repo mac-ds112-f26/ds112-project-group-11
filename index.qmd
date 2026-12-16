@@ -1,5 +1,6 @@
 ---
 title: "Report"
+excute: 
 echo: false
 ---
 
@@ -11,22 +12,22 @@ knitr::opts_chunk$set(echo=FALSE)
 
 # Motivation
 
-As we pursue higher education, it is uncertain what the job market will look like for us after graduation.
-This personal experience inspire our group to look for possible relationships between unemployment and education level in a global perspective.
+As we pursue higher education, it is uncertain what the job market will look like for us after graduation. Is a college bachelor's enough to ensure a job? What is the level of education that can ensure a job position for young people? 
 
-The purpose of our project is identify patterns of unemployment rates matter to see in different regions of the world.
+This personal experience inspires our group to look for possible relationships between unemployment and education level from a global perspective.
 
-With this project, we also aim to being able to see opportunities that have opened up where valuable, especially where countries have struggled economically.
+The purpose of our project is to identify patterns of unemployment rates that matter to see in different regions of the world.
+With this project, we also aim to be able to see opportunities that have opened up that are valuable, especially where countries have struggled economically.
 
 # Data
 
-Our group worked with three different data sets to look for different perspective to our questions.
+Our group worked with three different data sets to look for different perspectives on our questions.
 The data sets come from the World Bank Official Websites.
 This entity has collected data from other international organizations to compile these data sets.
 
-Feel free to reach them out if you will want to deep in this topic.
+Feel free to reach out to them if you want to go deep in this topic.
 
-- **Educational attainment by level of education**: Data API, UN Educational, Scientific and Cultural Organization Unemployment percentage: World Bank Group
+- **Educational attainment by level of education**: Data API, UN Educational, Scientific and Cultural Organization, unemployment percentage: World Bank Group
 
 - **Labour Force Statistics database ( LFS**): International Labour Organization Labor force by education.
 
@@ -34,8 +35,7 @@ Feel free to reach them out if you will want to deep in this topic.
 
 # Research Question
 
-Do countries with less access to education have lower or higher employment rates?
-Is there a reason why?
+Do countries with less access to education have lower or higher employment rates? Is there a reason why?
 
 # Background
 
@@ -43,7 +43,7 @@ As we look for different level of education, it is relevant how we will refer to
 
 - Basic Education - Lower Levels of Education: Primary School and Middle School
 
-- Intermediate Education - Middle Levels of Education: High school and Some College
+- Intermediate Education - Middle Levels of Education: High School and Some College
 
 - Advanced Education - Higher Levels of Education: Completed College, Masters, Doctorate
 
@@ -53,9 +53,7 @@ As we look for different level of education, it is relevant how we will refer to
 # library codes
 library(tidyverse)
 library(plotly)
-library(shiny)
-library(shinydashboard)
-library(markdown)
+library(ggplot2)
 ```
 
 ```{r}
@@ -90,15 +88,15 @@ graph_1 <- new_data |>
 ggplotly(graph_1)
 ```
 
-> In our first graph, we look at the average world educational attainment between 2000 and 2024.
-> Here we observe what percentage of the world population over 25 years has completed any level of education.
-> Most people around the world have at least completed basic education.
-> The UN mentions that the near universalization of primary schooling is one of the world's great achievements in recent history.
-> However, access to higher education is still a global challenge.
-> According to the UNESCO, the overall enrollment ratio is 43% with large differences between countries and regions.
-> The graph shows that bachelor, master and doctorates are the lowest levels of education attainment.
-> This level goes lower when we talk about about vulnerable populations such as refugees, which only reach the 7% according to the same institution.\
-> There was a slight increase in educational attainment in 2015 and there is a decrease in 2020 given the pandemic.
+In the first graph, we observe the average world educational attainment between 2000 and 2024.  This graph explores what percentage of the world population over 25 years has completed any level of education.
+
+Most people around the world have at least completed basic education.
+The UN mentions that the near universalization of primary schooling is one of the world's great achievements in recent history.
+
+However, access to higher education is still a global challenge.
+According to UNESCO, the overall enrollment ratio is 43%, with large differences between countries and regions. The graph shows that bachelor's, master's, and doctorates are the lowest levels of education attainment.This level goes lower when we talk about vulnerable populations such as refugees, which only reach 7% according to the same institution.
+
+There was a slight increase in educational attainment in 2015, and there is a decrease in 2020 given the pandemic.
 
 ```{r}
 #names + organize
@@ -126,18 +124,21 @@ unemp |>
 
 ```
 
-> The graph analyzes unemployment rates across different countries from 2000 to 2025.
-> The x-axis represents the years, while the y-axis represents unemployment percentages.
-> South Africa stands out as the country with consistently higher unemployment rates.
->
-> Returning to the central question, Do countries with less access to education have higher unemployment rates, and is there a reason why?,
-> limited access to education can contribute to higher unemployment because individuals may have fewer qualifications and skills needed to compete for certain jobs.
-> South Africa experienced particularly high unemployment in the early 2000s due to recovery from Post WWII. Between 2007 and 2018, rates became more consistent, but in 2020, unemployment increased across all countries, especially South Africa.
-> According to Global Finance News, "over two million people lost their jobs in 2020 as a result of the pandemic." This demonstrates how universal economic events like COVID can affect employment across multiple countries.
->
-> More recently, CNBC Africa News reported an increase in alternative work opportunities, or "side hustles," such as online reselling, content creation, and freelancing.
-> Comparing these findings with our previous education data, primary education was the most common education level across the countries analyzed, followed by secondary education.
-> This means if there is limited access to higher education, it may restrict employment opportunities.
+The graph analyzes unemployment rates across different countries from 2000 to 2025.
+The x-axis represents the years, while the y-axis represents unemployment percentages.
+South Africa stands out as the country with consistently higher unemployment rates.
+
+Returning to the central question, Do countries with less access to education have higher unemployment rates, and is there a reason why?,
+limited access to education can contribute to higher unemployment because individuals may have fewer qualifications and skills needed to compete for certain jobs.
+
+South Africa experienced particularly high unemployment in the early 2000s due to recovery from Post WWII. Between 2007 and 2018, rates became more consistent, but in 2020, unemployment increased across all countries, especially South Africa.
+
+According to Global Finance News, "over two million people lost their jobs in 2020 as a result of the pandemic." This demonstrates how universal economic events like COVID can affect employment across multiple countries.
+
+More recently, CNBC Africa News reported an increase in alternative work opportunities, or "side hustles," such as online reselling, content creation, and freelancing.
+
+Comparing these findings with our previous education data, primary education was the most common education level across the countries analyzed, followed by secondary education.
+This means if there is limited access to higher education, it may restrict employment opportunities.
 
 ```{r}
 library(tidyverse)
@@ -159,27 +160,6 @@ countries <- countries |>
     Indicator.Code %in% c("SL.TLF.ADVN.MA.ZS")  ~ "Male Advn. Ed.",
     Indicator.Code %in% c("SL.TLF.ADVN.ZS")  ~ "Overall Advn. Ed.",
     ))
-```
-
-```{r}
-countries1 <- countries |> 
-  filter(Year %in% 2010:2020) |> 
-  group_by(Year) |> 
-  filter(!Indicator.Short %in% c(
-    "Overall Advn. Ed.",
-    "Overall Basc Ed.",
-    "Overall Intmd. Ed."))
-  
-countries1 |> 
-  ggplot(aes(x = Country.Code, y = Value, fill = Indicator.Short)) +
-  geom_col() +
-  labs (
-  title = "Education Level In the Labor Field In Relation to Countries",
-  subtitle = "The concentration of education levels in the labor force based on education",
-  fill = "Education Level and Sex",
-  x = "Countries",
-  y = "Value",)
-
 ```
 
 
@@ -204,7 +184,11 @@ countries_2 |>
   x = "Countries",
   y = "Value",)
 ```
+In this graph, we compared the previous 10 countries that we chose as a sample by the percentage of education level in the labor force between 2010 and 2020. There is a trend in all countries that the highest percentages are for advanced education levels in the labor force. 
 
+On the same note, these effects descend as we lower the education level. The intermediate education level is usually between the advanced and intermediate levels. We noticed that some countries present greater gaps between intermediate and basic-level education than others. Canada and France have more people with intermediate education in their labor force. In the case of other countries, like Nepal and Mexico, this gap is smaller or nonexistent. This can show a sign that in countries with strong economies, labor force members might have higher levels of education. 
+
+We also noticed that Japan doesn't have a basic education level bar in the graph. According to UNESCO, the primary school enrollment in this country is 101.38%. We could infer that Japan didn't report, as it might not be considered relevant.  
 
 # Conclusions
 
@@ -212,12 +196,16 @@ countries_2 |>
 
 - Majority of people have not completed a master's degree or doctoral degree. There is a jump in the population that completed upper-secondary and post-secondary.
 
-- Female Basic Education is smallest in the researched countries labor fields, Male Advanced Education is highest in the researched countries labor fields.
+- There is a trend in all countries that the highest percentages are for advanced education levels in the labor force.
 
 # Limitations
 
-- Challenges to work with long data sets:
+As we worked with long data sets, our final conclusions might be bias by general assumptions. Each country has a different context every year, and our graphs, which are intended to represent global trends, can't represent that. This project aimed to be exploratory rather than establish facts. 
 
-  - Bias in general assumptions.
+# Slides
 
-  - Missing data for some countries and years
+<iframe src="https://docs.google.com/presentation/d/e/2PACX-1vQwPhUy1Oot18KHOWrSqTy82AXyhbGGTxJsioudxjlEVgmfFkTEqlWm8QSpYZd1EPkrMmez9_8qZeMA/pubembed?start=false&loop=false&delayms=3000" frameborder="0" width="960" height="569" allowfullscreen="true"></iframe>
+
+# Presentation
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/1fnPqAbE7R0?si=_sdvtSvWJEHsRJHO" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
