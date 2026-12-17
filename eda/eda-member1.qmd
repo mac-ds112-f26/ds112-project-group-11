@@ -17,8 +17,6 @@ library(readxl)
 ```{r}
 #names + organize
 
-#unemp <- read_excel(path, skip = which(read_excel(path, col_names = FALSE)[[1]] == "Country Name")[1] - 1)
-
 unemp <- read_xlsx("../data/raw/Unemployment Data (2).xlsx")
 
 ```
@@ -31,13 +29,20 @@ unemp |>
                                "Germany", "France", "Japan", "Thailand",
                                "Puerto Rico", "Uruguay", "Mexico",
                                "Argentina", "South Africa", "Nepal")) |>
-  select(country = `Country Name`, `2000.0`:`2024.0`) |>
-  pivot_longer(-country, names_to = "yr", values_to = "rate") |>
-  mutate(yr = as.numeric(yr), rate = as.numeric(rate)) |>
-  ggplot(aes(x = yr, y = rate, color = country)) +
-  geom_line(linewidth = 1.2) +
-  labs(title = "Unemployment Rate, 2000-2025",
-       x = NULL, y = "Unemployment rate (%)", color = "Country") +
+  select(country = 
+           `Country Name`, `2000.0`:`2024.0`) |>
+  pivot_longer(
+    -country, names_to = "yr", values_to = "rate") |>
+  mutate(
+    yr = as.numeric(yr), rate = as.numeric(rate)) |>
+  ggplot(
+    aes(x = yr, y = rate, color = country)) +
+  geom_line(
+    linewidth = 1.2) +
+  labs(title = 
+         "Unemployment Rate, 2000-2025",
+       x = NULL, y = "Unemployment rate (%)", 
+       color = "Country") +
   theme_minimal()
 
 ```
