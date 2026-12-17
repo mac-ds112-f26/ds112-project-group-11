@@ -1,8 +1,28 @@
 ---
-title: "quarto code for project group 11"
+title: "Code for project group 11"
 ---
 
+
+What software and version numbers are required (e.g., R version 4.4.3+ and RStudio 2024.12.1 Build 563)?
 ```{r}
+# RStudio 2026.08.2+200
+```
+
+What is this GitHub repository all about?
+```{r}
+# The Relationship between Unemployment and Education Level; this means if there is limited access to higher education, it may restrict employment opportunities.
+
+```
+
+What setup steps are needed to run the code (including initial machine/environment setup)?
+```{r}
+# Prepare a Quarto, clone the repo, save data and in the code write where to find it, install.packages needed; ggplot2, lubridate once, and click Render
+
+```
+
+What does the expected output look like (include screenshots of main features)?
+```{r}
+knitr::include_graphics("~/Downloads/code summary.png")
 
 ```
 
