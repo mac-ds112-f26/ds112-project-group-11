@@ -13,17 +13,15 @@ project:
   # resources:  # in case something was not included in rendered site automatically
   #   - "data/*"
   #   - "images/*"
-
-
-
+knitr::include_graphics("/Users/gezellegonzalezmaldonado/Downloads/logo.png")
 number-depth: 2
 
 
 
 book:
-  title: "Project Title"
-  author: ["Member 1 first and last name initial", "Member 2 first and last name initial", "Member 3 first and last name initial"]
-  date: today  # use today to update date published based on last time project was edited
+  title: "Unemployment Rates and Educational Level and comparing it to Different Regions"
+  author: ["Gezelle", "Gera", "Faithangel"]
+  date: December 17, 2026
   date-format: full
   # favicon: path/to/favorite-logo.png
   reader-mode: true
@@ -45,7 +43,7 @@ book:
       # footer text
 
   sidebar:
-    title: "Team Name"
+    title: "Education Matters Team"
     logo: assets/sidebar-logo.png
     logo-alt: "Random negative space illustration"
     collapse-level: 2
@@ -68,9 +66,6 @@ book:
   appendices:
   - appx/proposal.qmd
   - appx/case-study.qmd
-  - wa/wa-member1.qmd
-  - wa/wa-member2.qmd
-  - wa/wa-member3.qmd
 
 
 
