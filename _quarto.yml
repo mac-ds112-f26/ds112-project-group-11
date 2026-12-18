@@ -10,7 +10,8 @@
 project:
   type: book
   output-dir: docs
-  # resources:  # in case something was not included in rendered site automatically
+  # resources: Unemployment percentage: https://data.worldbank.org/indicator/SL.UEM.TOTL.NE.ZS |    Educational attainment by level of education: https://genderdata.worldbank.org/en/indicator/se-cuat-zs  |   Labor force by education: https://genderdata.worldbank.org/en/indicator/sl-tlf-zs
+
   #   - "data/*"
   #   - "images/*"
 knitr::include_graphics("/Users/gezellegonzalezmaldonado/Downloads/logo.png")
