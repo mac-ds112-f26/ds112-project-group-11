@@ -209,3 +209,11 @@ As we worked with long data sets, our final conclusions might be bias by general
 # Presentation
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/1fnPqAbE7R0?si=_sdvtSvWJEHsRJHO" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+# Resources
+
+- Unemployment percentage: "ttps://data.worldbank.org/indicator/SL.UEM.TOTL.NE.ZS"    
+
+- Educational attainment by level of education: https://genderdata.worldbank.org/en/indicator/se-cuat-zs
+
+- Labor force by education: https://genderdata.worldbank.org/en/indicator/sl-tlf-zs
