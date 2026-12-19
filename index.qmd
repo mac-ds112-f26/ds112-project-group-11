@@ -1,11 +1,9 @@
 
 ---
-title: "Unemployment and Education Level"
----
----
 title: "Report"
 excute: 
 echo: false
+author: "Gera, Gezelle, Faithangel"
 ---
 
 ```{r include = FALSE}
