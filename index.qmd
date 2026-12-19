@@ -1,6 +1,7 @@
 
 ---
-title: "The Relationship between Unemployment and Education Level"
+title: "Unemployment Rates and Educational Level and comparing it to Different Regions"
+author: ["Gezelle", "Gera", "Faithangel"]
 excute: 
 echo: false
 ---
