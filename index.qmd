@@ -1,6 +1,6 @@
 
 ---
-title: "Report"
+title: "The Relationship between Unemployment and Education Level"
 excute: 
 echo: false
 author: "Gera, Gezelle, Faithangel"
@@ -9,8 +9,6 @@ author: "Gera, Gezelle, Faithangel"
 ```{r include = FALSE}
 knitr::opts_chunk$set(echo=FALSE)
 ```
-
-# The Relationship between Unemployment and Education Level
 
 # Motivation
 
