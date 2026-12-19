@@ -3,7 +3,6 @@
 title: "The Relationship between Unemployment and Education Level"
 excute: 
 echo: false
-author: "Gera, Gezelle, Faithangel"
 ---
 
 ```{r include = FALSE}
